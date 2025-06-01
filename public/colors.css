@@ -1,0 +1,9 @@
+:root {
+    --primary: #FF9494; /* Soft pink */
+    --secondary: #FFD1D1; /* Lighter pink */
+    --secondary-light: #FFE3E1; /* Very light pink */
+    --base: #FFF5E4; /* Creamy off-white */
+    --dark-neutral: #4A3C3C; /* Dark brown */
+    --mid-neutral: #666666; /* Medium gray */
+    --accent: #FFE8A3; /* Warm vanilla yellow */
+}
