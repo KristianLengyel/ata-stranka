@@ -3,6 +3,7 @@ Project Structure
 
 ataStranka/
   public/
+    colors.css
     index.html
     scripts.js
     styles.css
