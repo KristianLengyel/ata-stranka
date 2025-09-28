@@ -1,6 +1,20 @@
-/* styles.css */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html:focus-within {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:focus-within { scroll-behavior: auto; }
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
 body {
-    font-family: 'Arial', sans-serif;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
     margin: 0;
     padding: 0;
     background-color: var(--base);
@@ -8,22 +22,31 @@ body {
     line-height: 1.6;
 }
 
-/* Navigation */
+body.modal-open {
+    overflow: hidden;
+}
+
+:where(a, button, [role="button"], .cta-button, .dessert-card, .close-btn):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     background-color: var(--primary);
-    padding: 10px 20px;
+    padding: 0.625rem 1.25rem;
     position: sticky;
     top: 0;
     z-index: 10;
 }
 
 .logo {
-    font-size: 1.5em;
-    font-weight: bold;
+    font-size: 1.5rem;
+    font-weight: 700;
     color: var(--base);
+    text-decoration: none;
 }
 
 .nav-links {
@@ -31,30 +54,43 @@ nav {
     align-items: center;
 }
 
+.nav-links[hidden] {
+    display: none !important;
+}
+
 .nav-links a {
     color: var(--base);
     text-decoration: none;
-    margin-left: 20px;
-    font-size: 1.1em;
+    margin-left: 1.25rem;
+    font-size: 1.1rem;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a:focus-visible {
     color: var(--accent);
+    outline: none;
 }
 
-/* Hamburger Menu Styling */
 .nav-toggle {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    border: 0;
+    padding: 0;
+    white-space: nowrap;
+    clip-path: inset(50%);
+    clip: rect(0 0 0 0);
+    overflow: hidden;
 }
 
 .nav-toggle-label {
     display: none;
-    font-size: 1.5em;
+    font-size: 1.5rem;
     color: var(--base);
     cursor: pointer;
 }
 
-/* Hero Section */
 .hero {
     background: url('images/1 (4).jpg') no-repeat center/cover;
     height: 50vh;
@@ -69,49 +105,49 @@ nav {
 .hero::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    inset: 0;
+    background: var(--overlay);
 }
 
 .hero-content {
     position: relative;
     z-index: 1;
-    padding: 20px;
+    padding: 1.25rem;
 }
 
 .hero h1 {
-    font-size: 2.5em;
+    font-size: 2.5rem;
     margin: 0;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .hero p {
-    font-size: 1.2em;
-    margin: 10px 0;
+    font-size: 1.2rem;
+    margin: 0.625rem 0;
 }
 
 .cta-button {
     display: inline-block;
-    padding: 12px 25px;
+    padding: 0.75rem 1.5625rem;
     background-color: var(--secondary);
     color: var(--dark-neutral);
     text-decoration: none;
     border-radius: 25px;
-    font-size: 1.1em;
-    transition: background-color 0.3s ease;
+    font-size: 1.1rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    will-change: transform;
 }
 
-.cta-button:hover {
+.cta-button:hover,
+.cta-button:focus-visible {
     background-color: var(--accent);
     color: var(--dark-neutral);
+    outline: none;
+    transform: translateY(-1px);
 }
 
-/* Desserts Section */
 .desserts {
-    padding: 40px 15px;
+    padding: 2.5rem 0.9375rem;
     text-align: center;
     max-width: 1200px;
     margin: 0 auto;
@@ -119,71 +155,70 @@ nav {
 }
 
 .desserts h2 {
-    font-size: 2em;
-    margin-bottom: 30px;
+    font-size: 2rem;
+    margin-bottom: 1.875rem;
     color: var(--primary);
 }
 
 .dessert-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    gap: 1.25rem;
 }
 
 .dessert-card {
     background-color: var(--secondary-light);
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;
 }
 
-.dessert-card:hover, .dessert-card:focus {
+.dessert-card:hover,
+.dessert-card:focus {
     transform: scale(1.05);
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
 }
 
 .dessert-card img {
     width: 100%;
     aspect-ratio: 4/3;
     object-fit: cover;
+    display: block;
 }
 
 .dessert-info {
-    padding: 10px;
+    padding: 0.625rem;
 }
 
 .dessert-info h3 {
-    font-size: 1.2em;
-    margin: 8px 0 4px;
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0.25rem;
     color: var(--primary);
 }
 
 .dessert-info p {
-    font-size: 0.9em;
-    margin: 0 0 8px;
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
     color: var(--mid-neutral);
 }
 
 .dessert-info span {
-    font-weight: bold;
+    font-weight: 700;
     color: var(--primary);
-    font-size: 1em;
+    font-size: 1rem;
 }
 
-/* Contact Section */
 .contact {
     background-color: var(--primary);
     color: var(--base);
-    padding: 30px 15px;
+    padding: 1.875rem 0.9375rem;
     text-align: center;
 }
 
 .contact h2 {
-    font-size: 1.8em;
-    margin-bottom: 15px;
+    font-size: 1.8rem;
+    margin-bottom: 0.9375rem;
 }
 
 .contact a {
@@ -196,21 +231,20 @@ nav {
     text-decoration: underline;
 }
 
-/* Footer */
 footer {
     background-color: var(--secondary);
     color: var(--dark-neutral);
     text-align: center;
-    padding: 15px;
+    padding: 0.9375rem;
 }
 
 @media (max-width: 768px) {
     nav {
-        padding: 10px 15px;
+        padding: 0.625rem 0.9375rem;
     }
 
     .logo {
-        font-size: 1.2em;
+        font-size: 1.2rem;
     }
 
     .nav-toggle-label {
@@ -225,7 +259,7 @@ footer {
         left: 0;
         width: 100%;
         background-color: var(--primary);
-        padding: 10px 0;
+        padding: 0.625rem 0;
     }
 
     .nav-toggle:checked ~ .nav-links {
@@ -233,25 +267,25 @@ footer {
     }
 
     .nav-links a {
-        margin: 10px 0;
-        font-size: 1em;
+        margin: 0.625rem 0;
+        font-size: 1rem;
     }
 
     .hero h1 {
-        font-size: 2em;
+        font-size: 2rem;
     }
 
     .hero p {
-        font-size: 1em;
+        font-size: 1rem;
     }
 
     .cta-button {
-        padding: 10px 20px;
-        font-size: 1em;
+        padding: 0.625rem 1.25rem;
+        font-size: 1rem;
     }
 
     .desserts h2 {
-        font-size: 1.8em;
+        font-size: 1.8rem;
     }
 
     .dessert-card img {
@@ -259,7 +293,7 @@ footer {
     }
 
     .contact h2 {
-        font-size: 1.5em;
+        font-size: 1.5rem;
     }
 }
 
@@ -269,24 +303,24 @@ footer {
     }
 
     .hero h1 {
-        font-size: 1.5em;
+        font-size: 1.5rem;
     }
 
     .hero p {
-        font-size: 0.9em;
+        font-size: 0.9rem;
     }
 
     .cta-button {
-        padding: 8px 15px;
-        font-size: 0.9em;
+        padding: 0.5rem 0.9375rem;
+        font-size: 0.9rem;
     }
 
     .desserts {
-        padding: 30px 10px;
+        padding: 1.875rem 0.625rem;
     }
 
     .desserts h2 {
-        font-size: 1.5em;
+        font-size: 1.5rem;
     }
 
     .dessert-grid {
@@ -298,35 +332,38 @@ footer {
     }
 
     .dessert-info h3 {
-        font-size: 1em;
+        font-size: 1rem;
     }
 
     .dessert-info p {
-        font-size: 0.8em;
+        font-size: 0.8rem;
     }
 
     .contact {
-        padding: 20px 10px;
+        padding: 1.25rem 0.625rem;
     }
 
     .contact h2 {
-        font-size: 1.2em;
+        font-size: 1.2rem;
     }
 
     footer {
-        padding: 10px;
+        padding: 0.625rem;
     }
 }
 
 .modal {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
+    background-color: var(--backdrop);
     z-index: 20;
+}
+
+.modal[aria-hidden="true"] {
+    display: none;
 }
 
 .modal img {
@@ -337,29 +374,29 @@ footer {
     max-width: 80%;
     max-height: 80vh;
     object-fit: contain;
+    display: block;
 }
 
 .close-btn {
     position: absolute;
     top: 10px;
     right: 10px;
+    font: inherit;
     font-size: 24px;
     color: #FFFFFF;
     cursor: pointer;
-    font-weight: bold;
+    font-weight: 700;
     padding: 0;
     background-color: transparent;
     border: none;
-    transition: color 0.3s ease;
+    transition: color 0.2s ease;
 }
 
-.close-btn:hover, .close-btn:focus {
+.close-btn:hover,
+.close-btn:focus-visible {
     color: var(--accent);
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
 }
 
-/* Ensure modal works on mobile */
 @media (max-width: 768px) {
     .modal img {
         max-width: 85%;
