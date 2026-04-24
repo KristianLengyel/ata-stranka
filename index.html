@@ -1,0 +1,327 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Treats &mdash; Artisan Bakery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<script type="application/json" id="tweaks-data">
+{
+  "accentColor": "#C9956A",
+  "berryAccent": "#B84040",
+  "heroTagline": "Handcrafted with love, one swirl at a time.",
+  "showTestimonials": true
+}
+</script>
+
+<link rel="stylesheet" href="public/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Sweet<span>.</span>Treats</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">&#9789;</button>
+    <button class="order-btn">Order Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-badge">&#10022; Artisan Bakery Since 2018</div>
+    <h1>Where <em>every<br>bite</em> feels<br>like magic.</h1>
+    <p class="hero-tagline" id="hero-tagline-el">Handcrafted with love, one swirl at a time. Each dessert is made fresh daily using only the finest ingredients.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">Explore Menu</button>
+      <button class="btn-ghost">Our Story</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Signature treats</div>
+      </div>
+      <div>
+        <div class="stat-num">8k+</div>
+        <div class="stat-label">Happy customers</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Fresh daily</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="public/images/1%20(1).jpg" alt="Beautiful cream desserts with fresh berries">
+    <div class="hero-float">
+      <div class="f-label">Today's Special</div>
+      <div class="f-val">Berry Cream Swirls</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Cream Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fresh Pastries<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Wedding Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Custom Orders<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Seasonal Specials<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Gift Boxes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cream Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fresh Pastries<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Wedding Cakes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Custom Orders<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Seasonal Specials<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Gift Boxes<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-tag">Our Story</div>
+  <h2 class="section-title">Baked with <em>passion</em>,<br>served with love</h2>
+
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="public/images/1%20(1).jpg" alt="Desserts">
+      <div class="about-img-decor"></div>
+    </div>
+    <div class="about-content">
+      <p class="section-sub reveal">Every morning we begin before the sun rises, crafting each dessert from scratch. No shortcuts, no compromises &mdash; just pure, honest baking.</p>
+
+      <div class="about-feature reveal reveal-delay-1">
+        <div class="about-icon">&#127807;</div>
+        <div>
+          <div class="about-feat-title">Premium Ingredients</div>
+          <div class="about-feat-desc">We source the finest local dairy, seasonal fruit, and artisan chocolates for every recipe.</div>
+        </div>
+      </div>
+      <div class="about-feature reveal reveal-delay-2">
+        <div class="about-icon">&#10022;</div>
+        <div>
+          <div class="about-feat-title">Made to Order</div>
+          <div class="about-feat-desc">Custom cakes and celebration desserts crafted exactly to your vision and occasion.</div>
+        </div>
+      </div>
+      <div class="about-feature reveal reveal-delay-3">
+        <div class="about-icon">&#127874;</div>
+        <div>
+          <div class="about-feat-title">Fresh Every Day</div>
+          <div class="about-feat-desc">No preservatives, no freezing. Everything is baked fresh and ready to delight.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-tag">Our Menu</div>
+      <h2 class="section-title">Signature <em>creations</em></h2>
+    </div>
+    <button class="btn-ghost">View Full Menu</button>
+  </div>
+
+  <div class="menu-grid">
+    <!-- Featured -->
+    <div class="menu-card featured reveal">
+      <div class="menu-card-img">
+        <img src="public/images/1%20(1).jpg" alt="Berry Cream Swirls">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-tag">Signature &#10022; Bestseller</div>
+        <div class="menu-name">Berry Cream Swirls</div>
+        <div class="menu-desc">Delicate choux pastry piped with velvety vanilla cream, crowned with fresh strawberries, raspberries, and dark blueberries. Our most beloved treat.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">$6.50</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="menu-card reveal reveal-delay-1">
+      <div class="menu-card-img" style="background: var(--cream-deep); display:flex;align-items:center;justify-content:center;">
+        <div style="color:var(--fg-muted);font-size:0.75rem;text-align:center;padding:1rem;font-style:italic;">Layered Honey Cake</div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-tag">Seasonal</div>
+        <div class="menu-name">Honey Medovik</div>
+        <div class="menu-desc">Thin honey sponge layers with whipped sour cream, lightly dusted with crumbled pastry.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">$8.00</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="menu-card reveal reveal-delay-2">
+      <div class="menu-card-img" style="background: var(--cream-deep); display:flex;align-items:center;justify-content:center;">
+        <div style="color:var(--fg-muted);font-size:0.75rem;text-align:center;padding:1rem;font-style:italic;">Chocolate &Eacute;clair</div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-tag">Classic</div>
+        <div class="menu-name">Dark Chocolate &Eacute;clair</div>
+        <div class="menu-desc">Crisp choux shell filled with rich dark chocolate pastry cream and glossy ganache glaze.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">$5.50</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-tag">Gallery</div>
+  <h2 class="section-title">A feast for the <em>eyes</em></h2>
+
+  <div class="gallery-grid">
+    <div class="gal-item reveal">
+      <img src="public/images/1%20(1).jpg" alt="Desserts">
+    </div>
+    <div class="gal-item reveal reveal-delay-1" style="background: var(--cream-deep); display:flex;align-items:center;justify-content:center;">
+      <span style="color:var(--fg-muted);font-size:0.72rem;font-style:italic;">wedding cake shot</span>
+    </div>
+    <div class="gal-item reveal reveal-delay-2" style="background: var(--cream-deep); display:flex;align-items:center;justify-content:center;">
+      <span style="color:var(--fg-muted);font-size:0.72rem;font-style:italic;">pastry close-up</span>
+    </div>
+    <div class="gal-item reveal reveal-delay-1" style="background: var(--cream-deep); display:flex;align-items:center;justify-content:center;">
+      <span style="color:var(--fg-muted);font-size:0.72rem;font-style:italic;">bakery interior</span>
+    </div>
+    <div class="gal-item reveal reveal-delay-2" style="background: var(--cream-deep); display:flex;align-items:center;justify-content:center;">
+      <span style="color:var(--fg-muted);font-size:0.72rem;font-style:italic;">chocolate detail</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials-section">
+  <div class="section-tag">Reviews</div>
+  <h2 class="section-title">What our customers <em>say</em></h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testimonial-text">"The Berry Cream Swirls are absolutely divine. I order them for every family gathering &mdash; they disappear within minutes!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Sofia M.</div>
+          <div class="author-role">Regular customer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testimonial-text">"Sweet Treats made our wedding cake &mdash; a dream come true. Stunning to look at and even better to taste. Highly recommend!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Anastasia & Leo</div>
+          <div class="author-role">Wedding clients</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testimonial-text">"The freshness is unbelievable. You can taste the care in every bite. Nothing compares to their honey cake."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div>
+          <div class="author-name">Mark T.</div>
+          <div class="author-role">Food blogger</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-tag">Stay in the Loop</div>
+  <h2 class="section-title reveal" style="max-width: 18ch;">Get fresh drops in your inbox</h2>
+  <p class="section-sub reveal" style="margin-top:1rem;">New seasonal specials, exclusive recipes, and early ordering access &mdash; delivered sweetly.</p>
+  <div class="cta-form reveal">
+    <input class="cta-input" type="email" placeholder="your@email.com">
+    <button class="cta-btn">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Sweet<span>.</span>Treats</div>
+      <p class="footer-tagline">Artisan desserts and cakes handcrafted daily with love and the finest ingredients.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#">Cream Cakes</a></li>
+        <li><a href="#">Pastries</a></li>
+        <li><a href="#">Custom Cakes</a></li>
+        <li><a href="#">Seasonal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#">Find Us</a></li>
+        <li><a href="#">Mon&ndash;Fri 7&ndash;19h</a></li>
+        <li><a href="#">Sat&ndash;Sun 8&ndash;16h</a></li>
+        <li><a href="#">Order Online</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">&copy; 2026 Sweet Treats. All rights reserved.</span>
+    <span class="footer-copy">Made with love &#9825;</span>
+  </div>
+</footer>
+
+<!-- TWEAKS PANEL -->
+<div id="tweaks-panel">
+  <h3>Tweaks</h3>
+  <div class="tweak-row">
+    <label>Accent Color</label>
+    <input type="color" id="tw-accent" value="#C9956A">
+  </div>
+  <div class="tweak-row">
+    <label>Tagline</label>
+    <input type="text" id="tw-tagline" value="Handcrafted with love, one swirl at a time.">
+  </div>
+  <div class="tweak-row" style="flex-direction:row;align-items:center;gap:0.5rem;">
+    <input type="checkbox" id="tw-testimonials" checked>
+    <label for="tw-testimonials" style="text-transform:none;letter-spacing:0;font-size:0.82rem;color:var(--fg);">Show Testimonials</label>
+  </div>
+</div>
+
+<script src="public/scripts.js"></script>
+</body>
+</html>
+
